@@ -303,9 +303,9 @@ def head(code, title, desc, url, built, url_of, base, img=None, sign_text=None):
 def stores(code, t, base, pos):
     c = code.lower()
     return (f'<div class="stores">\n'
-            f'        <a data-goatcounter-click="appstore-kuafix-{c}-{pos}" href="{e(app_store_url(code))}" target="_blank" rel="noopener noreferrer" '
+            f'        <a data-goatcounter-click="kfx/{c}/appstore-{pos}" href="{e(app_store_url(code))}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{e(t["store_as"])}" title="App Store"><img src="{base}assets/img/app-store-badge.png" alt="{e(t["store_as"])}" width="1062" height="318" /></a>\n'
-            f'        <a data-goatcounter-click="googleplay-kuafix-{c}-{pos}" href="{e(play_url(code))}" target="_blank" rel="noopener noreferrer" '
+            f'        <a data-goatcounter-click="kfx/{c}/googleplay-{pos}" href="{e(play_url(code))}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{e(t["store_gp"])}" title="Google Play"><img src="{base}assets/img/google-play-badge.png" alt="{e(t["store_gp"])}" width="1062" height="318" /></a>\n'
             f'      </div>')
 
