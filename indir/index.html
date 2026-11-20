@@ -19,8 +19,9 @@
   var AND_APP = "market://details?id=com.anbertech.kuafix";
 
   var ua = navigator.userAgent || "";
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Önce Android: Android cihazlar ve Android taklidi yapan tarayıcılar iPad sanılmasın.
   var isAndroid = /Android/i.test(ua);
+  var isIOS = !isAndroid && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
   var dev = isIOS ? "ios" : (isAndroid ? "android" : "diger");
   document.documentElement.className = "dev-" + dev;
 
