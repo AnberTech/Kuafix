@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!--
+  Akıllı indirme linki (reklamlar ve sosyal medya için): https://anbertech.github.io/Kuafix/indir/
+  iPhone/iPad -> App Store uygulaması, Android -> Google Play uygulaması (açılmazsa web mağaza sayfası),
+  diğer cihazlar -> ana sayfadaki hero ile aynı görünüm + iki mağaza butonu.
+  GoatCounter: sayfa "/Kuafix/indir" + olay "kfx/tr/indir-ios" | "kfx/tr/indir-android" | "kfx/tr/indir-diger".
+  Bu sayfa _src/build.py tarafından ÜRETİLMEZ, elle düzenlenir; build onu silmez, sitemap'e de eklemez (noindex).
+  Yönlendirme kodu bilerek <head>'in en başında: stil/font yüklenmesini beklemeden çalışsın.
+-->
+<script>
+(function () {
+  var IOS_WEB = "https://apps.apple.com/tr/app/kuafix/id6746421487?l=tr";
+  var IOS_APP = "itms-apps://apps.apple.com/tr/app/id6746421487";
+  var AND_WEB = "https://play.google.com/store/apps/details?id=com.anbertech.kuafix";
+  var AND_APP = "market://details?id=com.anbertech.kuafix";
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var dev = isIOS ? "ios" : (isAndroid ? "android" : "diger");
+  document.documentElement.className = "dev-" + dev;
+
+  function count(path, title, isEvent) {
+    try {
+      var u = "https://anbertech.goatcounter.com/count?p=" + encodeURIComponent(path) +
+        "&t=" + encodeURIComponent(title) +
+        "&r=" + encodeURIComponent(document.referrer || "") +
+        "&q=" + encodeURIComponent(location.search || "") +
+        (isEvent ? "&e=true" : "") + "&rnd=" + Math.random().toString(36).slice(2);
+      if (navigator.sendBeacon) { navigator.sendBeacon(u); } else { new Image().src = u; }
+    } catch (e) {}
+  }
+  count("/Kuafix/indir", "Kuafix indir (akıllı link)", false);
+  count("kfx/tr/indir-" + dev,
+    dev === "ios" ? "Akıllı link: App Store" : dev === "android" ? "Akıllı link: Google Play" : "Akıllı link: masaüstü/diğer",
+    true);
+
+  if (dev === "diger") return;
+  var appUrl = dev === "ios" ? IOS_APP : AND_APP;
+  var webUrl = dev === "ios" ? IOS_WEB : AND_WEB;
+  // Önce mağaza uygulamasını aç; sayfa hâlâ görünürse web mağaza sayfasına geç.
+  var left = false;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+  window.addEventListener("pagehide", function () { left = true; });
+  setTimeout(function () { location.href = appUrl; }, 120);
+  setTimeout(function () { if (!left) location.replace(webUrl); }, 1600);
+})();
+</script>
+<title>Kuafix'i indir – Kuaför ve Berber Randevu Uygulaması</title>
+<meta name="description" content="Kuafix'i App Store ve Google Play'den indir. Kuaförler randevularını tek yerden yönetir; müşteriler boş saate online randevu alır." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://anbertech.github.io/Kuafix/" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+<meta name="theme-color" content="#06070A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" />
+<link rel="stylesheet" href="../assets/site.css?v=3" />
+<style>
+  /* Telefonda yönlendirme sırasında görünen kısa bekleme yazısı; masaüstünde gizli. */
+  .wait{display:none;margin:22px auto 0;color:#C9D1DC;font-size:15px}
+  .dev-ios .wait,.dev-android .wait{display:block}
+  .dev-ios .wait::before,.dev-android .wait::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;
+    border-radius:50%;border:2px solid rgba(255,255,255,.18);border-top-color:var(--cyan);animation:kfx-spin .8s linear infinite}
+  @keyframes kfx-spin{to{transform:rotate(360deg)}}
+  /* Telefonda yalnızca o cihazın mağaza butonu (yönlendirme açılmazsa yedek olarak). */
+  .dev-ios .stores .gp,.dev-android .stores .as{display:none}
+  .more{display:inline-block;margin-top:26px;color:var(--cyan);font-size:15px;text-decoration:none}
+  .more:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="neon dim" aria-hidden="true"></div>
+  <div class="brand">
+    <h1 style="margin:0"><img class="logo" src="../assets/img/kfx_logo_white.png" alt="Kuafix" width="960" height="290" /><span class="sr"> – kuaför ve berber randevu uygulaması</span></h1>
+    <p class="wait" role="status">Mağaza açılıyor…</p>
+    <div class="stores">
+      <a class="as" data-goatcounter-click="kfx/tr/indir-appstore-buton" href="https://apps.apple.com/tr/app/kuafix/id6746421487?l=tr" rel="noopener noreferrer" aria-label="App Store&#x27;dan indir" title="App Store"><img src="../assets/img/app-store-badge.png" alt="App Store&#x27;dan indir" width="1062" height="318" /></a>
+      <a class="gp" data-goatcounter-click="kfx/tr/indir-googleplay-buton" href="https://play.google.com/store/apps/details?id=com.anbertech.kuafix" rel="noopener noreferrer" aria-label="Google Play&#x27;den indir" title="Google Play"><img src="../assets/img/google-play-badge.png" alt="Google Play&#x27;den indir" width="1062" height="318" /></a>
+    </div>
+    <p class="lead">Kuaförler randevularını, çalışma saatlerini ve gelirini tek yerden yönetir; müşteriler kuaförünü bulup boş saate online randevu alır. iPhone, iPad ve Android için.</p>
+    <a class="more" href="../">Kuafix hakkında daha fazla bilgi</a>
+  </div>
+</header>
+<script data-goatcounter="https://anbertech.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
