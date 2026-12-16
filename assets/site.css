@@ -382,3 +382,15 @@ a{color:var(--cyan)}
 @media (min-width:920px){.gshots figure{flex:none;width:100%;max-width:300px}}
 .gshots .chips{align-content:center;align-items:center}.gshots .chip{align-self:center}
 .card img{height:auto}
+
+/* telefonda sabit indirme şeridi */
+.store-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#0B0D12;border-top:1px solid rgba(255,255,255,.16);
+  transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
+.store-bar[hidden]{display:none}
+.store-bar.on{transform:none;visibility:visible;transition:transform .3s var(--ease)}
+.store-bar b{min-width:0;font-size:16px;line-height:1.25;color:#fff;text-align:start}
+.store-bar a{display:none}
+.store-bar.ios a:first-child,.store-bar.android a:last-child{display:block}
+.store-bar img{display:block;height:44px;width:auto;aspect-ratio:1062/318}
+.has-bar .foot{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}

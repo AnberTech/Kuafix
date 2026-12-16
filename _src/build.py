@@ -28,7 +28,7 @@ APP_ID = '6746421487'
 PLAY = 'https://play.google.com/store/apps/details?id=com.anbertech.kuafix'
 EMAIL = 'destek.kuafix@gmail.com'
 ORG = 'https://anbertech.app/#org'
-CSS_V = '3'
+CSS_V = '4'
 
 # kod, yön, yerel ad, og:locale, bayrak dosyası (None: bayrak yerine kısaltma), binlik ayırıcı
 LANGS = [
@@ -310,6 +310,12 @@ def stores(code, t, base, pos):
             f'      </div>')
 
 
+def store_bar(code, t, base):
+    """Telefonda, üstteki mağaza butonları ekrandan çıkınca altta duran şerit; yalnız o telefonun mağazası görünür (assets/site.js)."""
+    links = stores(code, t, base, 'sabit').replace('class="stores"', 'class="sb-in"')
+    return f'<div class="store-bar" hidden><b>{e(t["topic_cta_h2"])}</b>{links}</div>'
+
+
 def lang_note(code, t, block=False):
     if code == 'tr':
         return ''
@@ -452,7 +458,7 @@ def build_home(code, T, built, legal_built, tpl):
     body = render(tpl, ctx, f'{code}/index.html')
     body = re.sub(r'(data-n="(\d+)"(?: data-p="₺")?>)(₺?)[\d.]+<', lambda m: f'{m.group(1)}{m.group(3)}{fmt_num(code, int(m.group(2)))}<', body)
     menu = lang_menu(code, built, home_url, t, b)
-    body = body.replace('<header class="hero">', '<header class="hero">\n  ' + menu, 1)
+    body = body.replace('<header class="hero">', '<header class="hero">\n  ' + menu, 1) + '\n' + store_bar(code, t, b)
     url = home_url(code)
     graph = [org(),
              {'@type': 'WebSite', '@id': SITE + '#website', 'name': 'Kuafix', 'url': SITE, 'publisher': {'@id': ORG}, 'inLanguage': built},

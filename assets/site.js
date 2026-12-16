@@ -125,5 +125,15 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('go');countUp(e.target);})},{threshold:.3});
     D.querySelectorAll('.heat,.fin').forEach(function(el){io.observe(el)});
   }
-})();
 
+  /* ---- telefonda sabit indirme şeridi: başka mağaza butonu görünürken gizlenir ---- */
+  var sb=D.querySelector('.store-bar'), ua=navigator.userAgent||'';
+  var andr=/Android/i.test(ua), ios=!andr&&(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+  if(sb&&(andr||ios)&&'IntersectionObserver' in W){
+    sb.hidden=false; sb.classList.add(ios?'ios':'android'); D.body.classList.add('has-bar');
+    var seen=[], so=new IntersectionObserver(function(es){es.forEach(function(e){var i=seen.indexOf(e.target);
+      if(e.isIntersecting&&i<0)seen.push(e.target); if(!e.isIntersecting&&i>=0)seen.splice(i,1);});
+      sb.classList.toggle('on',!seen.length);});
+    D.querySelectorAll('.stores').forEach(function(el){so.observe(el)});
+  }
+})();
