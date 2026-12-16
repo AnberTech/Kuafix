@@ -258,10 +258,14 @@ def lang_menu(code, built, url_of, t, base):
             f'{e(code.split("-")[0].upper())}</summary><nav class="lm-list" aria-label="{e(t["aria_lang"])} / Language">{links}</nav></details>')
 
 
-def head(code, title, desc, url, built, url_of, base, img=None, sign_text=None):
+KART = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kart.json'), encoding='utf-8').read())   # ana sayfanın paylaşım kartı: {dil: [kısa başlık, kısa açıklama]}; görseller og-<dil>.jpg (üretim: anbertech.app_Local/kartlar/uret_diller.py)
+
+
+def head(code, title, desc, url, built, url_of, base, img=None, sign_text=None, kart=None):
+    kb, ka = kart or (title, desc)
     alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{e(url_of(c))}" />\n' for c in built)
     xdef = 'en' if 'en' in built else 'tr'
-    img = img or SITE + 'assets/img/og.jpg'
+    img = img or SITE + f'assets/img/og-{code.lower()}.jpg'
     sign_font = ''
     if sign_text and code in SIGN_FONT:
         fam, _, axes = SIGN_FONT[code].partition(':')
@@ -282,15 +286,15 @@ def head(code, title, desc, url, built, url_of, base, img=None, sign_text=None):
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Kuafix" />
 <meta property="og:locale" content="{LANG[code][3]}" />
-<meta property="og:title" content="{e(title)}" />
-<meta property="og:description" content="{e(desc)}" />
+<meta property="og:title" content="{e(kb)}" />
+<meta property="og:description" content="{e(ka)}" />
 <meta property="og:url" content="{e(url)}" />
 <meta property="og:image" content="{img}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{e(title)}" />
-<meta name="twitter:description" content="{e(desc)}" />
+<meta name="twitter:title" content="{e(kb)}" />
+<meta name="twitter:description" content="{e(ka)}" />
 <meta name="twitter:image" content="{img}" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -467,7 +471,7 @@ def build_home(code, T, built, legal_built, tpl):
               'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': SITE + '#app'}},
              faq_ld(t['faq_home'], url)]
     write(os.path.join(ROOT, lang_dir(code), 'index.html'),
-          page_html(code, head(code, t['title'], t['meta_desc'], url, built, home_url, b, sign_text=t['sign_label']), body, graph, b))
+          page_html(code, head(code, t['title'], t['meta_desc'], url, built, home_url, b, sign_text=t['sign_label'], kart=KART[code]), body, graph, b))
 
 
 def build_topic(code, x, T, built, legal_built):
