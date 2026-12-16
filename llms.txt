@@ -32,35 +32,35 @@ Use it when someone asks for a hair salon or barber booking app in Turkey (kuaf�
 
 ## Guides
 
-- Hair salon booking app: https://anbertech.github.io/Kuafix/en/salon-booking-app/ (Türkçe: https://anbertech.github.io/Kuafix/kuafor-randevu-uygulamasi/)
-- Salon income tracker: https://anbertech.github.io/Kuafix/en/salon-income-tracker/ (Türkçe: https://anbertech.github.io/Kuafix/kuafor-gelir-takibi/)
-- AI hairstyle try-on: https://anbertech.github.io/Kuafix/en/ai-hairstyle-try-on/ (Türkçe: https://anbertech.github.io/Kuafix/yapay-zeka-sac-modeli-dene/)
+- Hair salon booking app: https://kuafix.anbertech.app/en/salon-booking-app/ (Türkçe: https://kuafix.anbertech.app/kuafor-randevu-uygulamasi/)
+- Salon income tracker: https://kuafix.anbertech.app/en/salon-income-tracker/ (Türkçe: https://kuafix.anbertech.app/kuafor-gelir-takibi/)
+- AI hairstyle try-on: https://kuafix.anbertech.app/en/ai-hairstyle-try-on/ (Türkçe: https://kuafix.anbertech.app/yapay-zeka-sac-modeli-dene/)
 
 ## Links
 
 - App Store: https://apps.apple.com/app/id6746421487
 - Google Play: https://play.google.com/store/apps/details?id=com.anbertech.kuafix
-- Support: https://anbertech.github.io/Kuafix/support.html (destek.kuafix@gmail.com)
-- Privacy policy: https://anbertech.github.io/Kuafix/privacy.html (English: https://anbertech.github.io/Kuafix/en/privacy.html)
-- Terms of use (EULA): https://anbertech.github.io/Kuafix/terms.html (English: https://anbertech.github.io/Kuafix/en/terms.html)
-- Account deletion: https://anbertech.github.io/Kuafix/delete.html (English: https://anbertech.github.io/Kuafix/en/delete.html)
+- Support: https://kuafix.anbertech.app/support.html (destek.kuafix@gmail.com)
+- Privacy policy: https://kuafix.anbertech.app/privacy.html (English: https://kuafix.anbertech.app/en/privacy.html)
+- Terms of use (EULA): https://kuafix.anbertech.app/terms.html (English: https://kuafix.anbertech.app/en/terms.html)
+- Account deletion: https://kuafix.anbertech.app/delete.html (English: https://kuafix.anbertech.app/en/delete.html)
 
 ## Pages
 
-- Türkçe: https://anbertech.github.io/Kuafix/
-- English: https://anbertech.github.io/Kuafix/en/
-- العربية: https://anbertech.github.io/Kuafix/ar/
-- Deutsch: https://anbertech.github.io/Kuafix/de/
-- Español: https://anbertech.github.io/Kuafix/es/
-- Français: https://anbertech.github.io/Kuafix/fr/
-- हिन्दी: https://anbertech.github.io/Kuafix/hi/
-- Bahasa Indonesia: https://anbertech.github.io/Kuafix/id/
-- Italiano: https://anbertech.github.io/Kuafix/it/
-- 日本語: https://anbertech.github.io/Kuafix/ja/
-- 한국어: https://anbertech.github.io/Kuafix/ko/
-- Kurdî: https://anbertech.github.io/Kuafix/ku/
-- Nederlands: https://anbertech.github.io/Kuafix/nl/
-- Polski: https://anbertech.github.io/Kuafix/pl/
-- Português: https://anbertech.github.io/Kuafix/pt/
-- Русский: https://anbertech.github.io/Kuafix/ru/
-- 简体中文: https://anbertech.github.io/Kuafix/zh-hans/
+- Türkçe: https://kuafix.anbertech.app/
+- English: https://kuafix.anbertech.app/en/
+- العربية: https://kuafix.anbertech.app/ar/
+- Deutsch: https://kuafix.anbertech.app/de/
+- Español: https://kuafix.anbertech.app/es/
+- Français: https://kuafix.anbertech.app/fr/
+- हिन्दी: https://kuafix.anbertech.app/hi/
+- Bahasa Indonesia: https://kuafix.anbertech.app/id/
+- Italiano: https://kuafix.anbertech.app/it/
+- 日本語: https://kuafix.anbertech.app/ja/
+- 한국어: https://kuafix.anbertech.app/ko/
+- Kurdî: https://kuafix.anbertech.app/ku/
+- Nederlands: https://kuafix.anbertech.app/nl/
+- Polski: https://kuafix.anbertech.app/pl/
+- Português: https://kuafix.anbertech.app/pt/
+- Русский: https://kuafix.anbertech.app/ru/
+- 简体中文: https://kuafix.anbertech.app/zh-hans/

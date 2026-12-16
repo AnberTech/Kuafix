@@ -23,7 +23,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
-SITE = 'https://anbertech.github.io/Kuafix/'
+SITE = 'https://kuafix.anbertech.app/'   # kendi alan adı (16.12.2026); AnberTech ana sayfası hâlâ anbertech.github.io
 APP_ID = '6746421487'
 PLAY = 'https://play.google.com/store/apps/details?id=com.anbertech.kuafix'
 EMAIL = 'destek.kuafix@gmail.com'
@@ -297,7 +297,7 @@ def head(code, title, desc, url, built, url_of, base, img=None, sign_text=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Neon&amp;display=swap" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" />
 <link rel="stylesheet" href="{base}assets/site.css?v={CSS_V}" />
-{sign_font}<script data-goatcounter="https://anbertech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'''
+{sign_font}<script>window.goatcounter={{path:function(p){{return "/Kuafix"+p}}}}</script><script data-goatcounter="https://anbertech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'''
 
 
 def stores(code, t, base, pos):
