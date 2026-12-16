@@ -23,11 +23,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
-SITE = 'https://kuafix.anbertech.app/'   # kendi alan adı (16.12.2026); AnberTech ana sayfası hâlâ anbertech.github.io
+SITE = 'https://kuafix.anbertech.app/'   # kendi alan adı (16.12.2026)
 APP_ID = '6746421487'
 PLAY = 'https://play.google.com/store/apps/details?id=com.anbertech.kuafix'
 EMAIL = 'destek.kuafix@gmail.com'
-ORG = 'https://anbertech.github.io/#org'
+ORG = 'https://anbertech.app/#org'
 CSS_V = '3'
 
 # kod, yön, yerel ad, og:locale, bayrak dosyası (None: bayrak yerine kısaltma), binlik ayırıcı
@@ -364,7 +364,7 @@ def jsonld(graph):
 
 
 def org():
-    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.github.io/'}
+    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.app/'}
 
 
 def app_ld(code, t, url):
