@@ -14,6 +14,7 @@ Kullanım (depo kökünden):  python3 _src/build.py
 Jekyll "_" ile başlayan klasörleri yayınlamaz; _src sitede görünmez.
 """
 import datetime
+import subprocess
 import html
 import json
 import os
@@ -537,15 +538,32 @@ def build_doc(code, n, T, L, legal_built):
           page_html(code, head(code, l[n + '_doctitle'], l[n + '_desc'], url_of(code), legal_built, url_of, b), body, [org()], b))
 
 
+def lastmod(rel):
+    """Sayfanın gerçek son değişiklik tarihi (derleme tarihi değil): commit'lenmemiş değişiklik varsa bugün, yoksa son commit günü."""
+    p = os.path.join(ROOT, rel)
+    try:
+        if not subprocess.run(['git', 'status', '--porcelain', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip():
+            d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            if d:
+                return d
+    except OSError:
+        pass
+    return datetime.date.today().isoformat()
+
+
+def lastmod_url(u, kok):
+    k = u[len(kok):]
+    return lastmod(k + 'index.html' if not k or k.endswith('/') else k)
+
+
 def build_sitemap(built, T, legal_built):
-    today = datetime.date.today().isoformat()
     groups = [(home_url, '1.0', built)] + [(lambda c, x=x: topic_url(c, T, x), '0.9', built) for x in TOPICS] + \
              [(lambda c, n=n: doc_url(c, n), '0.3', legal_built) for n in DOCS]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for url_of, prio, codes in groups:
         for c in codes:
-            out.append(f'  <url><loc>{e(url_of(c))}</loc><lastmod>{today}</lastmod><priority>{prio}</priority>')
+            out.append(f'  <url><loc>{e(url_of(c))}</loc><lastmod>{lastmod_url(url_of(c), SITE)}</lastmod><priority>{prio}</priority>')
             out += [f'    <xhtml:link rel="alternate" hreflang="{c2}" href="{e(url_of(c2))}" />' for c2 in codes]
             out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{e(url_of("en" if "en" in codes else "tr"))}" />')
             out.append('  </url>')
