@@ -375,11 +375,11 @@ def jsonld(graph):
 
 
 def org():
-    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.app/'}
+    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.app/', 'sameAs': ['https://apps.apple.com/developer/id1811127694', 'https://play.google.com/store/apps/dev?id=8544528764901482268', 'https://github.com/AnberTech', 'https://alternativeto.net/user/anbertech/']}
 
 
 def app_ld(code, t, url):
-    return {'@type': 'MobileApplication', '@id': SITE + '#app', 'name': 'Kuafix', 'url': url, 'description': t['meta_desc'],
+    return {'@type': 'MobileApplication', '@id': SITE + '#app', 'name': 'Kuafix', 'sameAs': ['https://www.instagram.com/kuafixsocial/'], 'url': url, 'description': t['meta_desc'],
             'applicationCategory': 'BusinessApplication', 'applicationSubCategory': 'Salon appointment booking',
             'operatingSystem': 'iOS 17.6+, iPadOS 17.6+, Android', 'inLanguage': 'tr', 'countriesSupported': 'TR',
             'downloadUrl': [app_store_url(code), play_url(code)], 'installUrl': app_store_url(code),
