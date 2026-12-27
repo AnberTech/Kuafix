@@ -558,7 +558,7 @@ def lastmod_url(u, kok):
 
 def build_sitemap(built, T, legal_built):
     groups = [(home_url, '1.0', built)] + [(lambda c, x=x: topic_url(c, T, x), '0.9', built) for x in TOPICS] + \
-             [(lambda c, n=n: doc_url(c, n), '0.3', legal_built) for n in DOCS]
+             [(lambda c, n=n: doc_url(c, n), '0.3', legal_built) for n in DOCS if n not in ('privacy', 'support')]  # bilerek haritada yok (27.12.2026)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for url_of, prio, codes in groups:
